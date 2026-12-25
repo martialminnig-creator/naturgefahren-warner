@@ -1,6 +1,6 @@
 # Naturgefahren-Warner Schweiz
 
-Prüft alle 10 Minuten amtliche Schweizer Quellen und schickt Warnungen als Push aufs Handy ([ntfy](https://ntfy.sh)).
+Prüft etwa stündlich amtliche Schweizer Quellen und schickt Warnungen als Push aufs Handy ([ntfy](https://ntfy.sh)).
 
 > **Nur als Ergänzung verwenden.** GitHub kann Läufe verspäten oder auslassen, und die Schnittstellen sind
 > teils nicht offiziell dokumentiert. Installiere zusätzlich die Apps **Alertswiss** und **MeteoSchweiz**;
@@ -35,6 +35,9 @@ informiert. Einmal pro Woche kommt ein leises Lebenszeichen. Schwellen ändern: 
 5. In der ntfy-App erlauben, dass Nachrichten hoher Priorität „Nicht stören“ übergehen (falls gewünscht).
 
 ### Öffentliches oder privates Repository?
+
+Der Zeitplan steht auf 10 Minuten, GitHub startet ihn aber deutlich seltener (beobachtet: alle 35–55 Minuten).
+Er bleibt bewusst so eng, damit trotz ausgelassener Läufe etwa stündlich geprüft wird.
 
 - **Öffentlich:** Actions-Minuten sind kostenlos. PLZ und Topic bleiben in den Secrets, die Logs nennen keine Orte.
 - **Privat:** Das Gratiskontingent (2000 Minuten/Monat) reicht nicht für alle 10 Minuten. In

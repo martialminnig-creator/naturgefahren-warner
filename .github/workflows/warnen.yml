@@ -1,7 +1,7 @@
 name: Naturgefahren prüfen
 on:
   schedule:
-    - cron: "3/10 * * * *"   # alle 10 Minuten, bewusst nicht zur vollen Stunde
+    - cron: "3/10 * * * *"   # GitHub lässt viele Läufe aus; real ergibt das etwa eine Prüfung pro Stunde
   workflow_dispatch:
     inputs:
       test:
