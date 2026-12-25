@@ -1,0 +1,45 @@
+name: Naturgefahren prüfen
+on:
+  schedule:
+    - cron: "3/10 * * * *"   # alle 10 Minuten, bewusst nicht zur vollen Stunde
+  workflow_dispatch:
+    inputs:
+      test:
+        description: Nur eine Testnachricht senden
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: warner
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      PLZ: ${{ secrets.PLZ }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NTFY_SERVER: ${{ secrets.NTFY_SERVER }}
+      NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testnachricht
+        if: inputs.test
+        run: python3 warner.py --test
+      - name: Letzten Stand laden
+        if: ${{ !inputs.test }}
+        uses: actions/cache/restore@v4
+        with:
+          path: stand
+          key: stand-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: stand-
+      - name: Prüfen und warnen
+        id: warner
+        if: ${{ !inputs.test }}
+        run: python3 warner.py
+      - name: Stand speichern
+        if: ${{ !cancelled() && steps.warner.outputs.geaendert == 'ja' }}
+        uses: actions/cache/save@v4
+        with:
+          path: stand
+          key: stand-${{ github.run_id }}-${{ github.run_attempt }}

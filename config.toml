@@ -1,0 +1,25 @@
+# Einstellungen (Orte und ntfy-Topic stehen NICHT hier, sondern in den GitHub-Secrets)
+
+# Alertswiss: ab welcher Schwere melden? minor = Information, moderate = Warnung, severe = Alarm
+alertswiss_minimum = "moderate"
+# Alertswiss-Gebiete zählen auch, wenn sie so nah am Ort liegen (km)
+umkreis_km = 3
+
+# Auch Vorwarnungen (Ausblick auf mögliche Ereignisse) melden?
+ausblick = true
+
+# Alle x Tage ein leises "läuft noch" senden (0 = nie)
+lebenszeichen_tage = 7
+# Melden, wenn eine Quelle so lange nicht lesbar ist
+stoerung_nach_minuten = 60
+
+# Ab welcher amtlichen Gefahrenstufe (1-5) melden?
+[mindeststufe]
+standard = 3
+wind = 2         # am Berg nennt schon Stufe 2 oft Böen von 90-130 km/h
+snow = 3
+avalanches = 3   # "erheblich", Quelle SLF Davos
+earthquake = 2
+# Beispiele, bei Bedarf Raute entfernen:
+# thunderstorm = 2
+# Weitere: rain, slippery-roads, heat-wave, frost, forestfire, flood, drought
